@@ -1,0 +1,6 @@
+{
+  "name": "Lovex2 chat",
+  "description": "App de chat privado en tiempo real estilo Messenger con mensajería directa, reacciones, temas de chat y autenticación segura.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

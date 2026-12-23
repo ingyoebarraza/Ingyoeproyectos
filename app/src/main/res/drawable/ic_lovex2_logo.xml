@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Squircle background container -->
+    <path
+        android:fillColor="#3A2142"
+        android:pathData="M26,4 L70,4 C83.2,4 92,12.8 92,26 L92,70 C92,83.2 83.2,92 70,92 L26,92 C12.8,92 4,83.2 4,70 L4,26 C4,12.8 12.8,4 26,4 Z" />
+    <!-- Left half of heart: Coral-Pink (#FF627A) -->
+    <path
+        android:fillColor="#FF627A"
+        android:pathData="M48,34.5 C48,22.8 30.2,18.2 21.5,28 C13.2,37.4 16.8,51.6 29.8,62.8 L48,77.5 Z" />
+    <!-- Right half of heart: Warm Peach (#FFA88F) -->
+    <path
+        android:fillColor="#FFA88F"
+        android:pathData="M48,34.5 C48,22.8 65.8,18.2 74.5,28 C82.8,37.4 79.2,51.6 66.2,62.8 L48,77.5 Z" />
+    <!-- Center keyhole circle cutout -->
+    <path
+        android:fillColor="#221526"
+        android:pathData="M48,38.4 A6.3,6.3 0 1,0 48,51.0 A6.3,6.3 0 1,0 48,38.4 Z" />
+    <!-- Center keyhole trapezoid base cutout -->
+    <path
+        android:fillColor="#221526"
+        android:pathData="M44.8,48.2 L51.2,48.2 L53.4,61.2 L42.6,61.2 Z" />
+</vector>

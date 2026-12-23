@@ -1,0 +1,154 @@
+<resources>
+    <string name="app_name">Lovex2 chat</string>
+    <string name="brand_love">Love</string>
+    <string name="brand_x2">x2</string>
+    <string name="brand_tagline">SOLO ENTRE DOS</string>
+
+    <!-- Auth -->
+    <string name="auth_subtitle">Tu espacio privado estilo Messenger, pensado únicamente para dos personas.</string>
+    <string name="auth_google_button">Continuar con Google</string>
+    <string name="auth_feature_private">Salas 1 a 1 con código secreto</string>
+    <string name="auth_feature_realtime">Mensajes y reacciones al instante</string>
+    <string name="auth_feature_theme">Temas personalizados por chat</string>
+    <string name="auth_error_generic">No se pudo iniciar sesión. Intenta de nuevo.</string>
+    <string name="auth_error_no_activity">No se pudo abrir el inicio de sesión de Google.</string>
+    <string name="auth_error_missing_client">Falta la configuración de Google Sign-In.</string>
+    <string name="auth_signing_in">Conectando…</string>
+
+    <!-- Tabs -->
+    <string name="tab_chats">Chats</string>
+    <string name="tab_invite">Invitar</string>
+    <string name="tab_profile">Perfil</string>
+
+    <!-- Chats List -->
+    <string name="chats_search_placeholder">Buscar conversaciones…</string>
+    <string name="chats_empty_title">Aún no tienes chats privados</string>
+    <string name="chats_empty_body">Crea una sala exclusiva para dos personas y comparte el código secreto, o únete con el código que recibiste.</string>
+    <string name="chats_create_room">Crear sala privada</string>
+    <string name="chats_join_room">Unirse con código</string>
+    <string name="chats_new_chat">Nueva sala</string>
+    <string name="chats_waiting_partner">Esperando a tu pareja · Código %1$s</string>
+    <string name="chats_no_messages_yet">Sala privada lista · Toca para saludar</string>
+    <string name="chats_you_prefix">Tú: %1$s</string>
+    <string name="chats_retry">Reintentar</string>
+    <string name="chats_error_loading">No pudimos cargar tus chats.</string>
+    <string name="chats_partner_default">Tu persona especial</string>
+    <string name="chats_quick_strip_title">Acceso rápido</string>
+
+    <!-- Create / Join Dialogs -->
+    <string name="dialog_create_title">Nueva sala privada</string>
+    <string name="dialog_create_hint">Nombre o apodo de la sala (opcional)</string>
+    <string name="dialog_create_placeholder">Ej. Nosotros, Mi amor…</string>
+    <string name="dialog_create_confirm">Crear sala</string>
+    <string name="dialog_join_title">Unirse con código</string>
+    <string name="dialog_join_hint">Código secreto de 6 caracteres</string>
+    <string name="dialog_join_placeholder">ABC123</string>
+    <string name="dialog_join_confirm">Unirse</string>
+    <string name="dialog_cancel">Cancelar</string>
+    <string name="code_invalid">El código debe tener exactamente 6 letras o números.</string>
+    <string name="code_not_found">No existe ninguna sala con ese código.</string>
+    <string name="code_already_used">Esa sala privada ya está ocupada por dos personas.</string>
+    <string name="code_own_room">Ya formas parte de esa sala.</string>
+    <string name="code_copied">Código copiado: %1$s</string>
+    <string name="share_invite_text">Únete a mi chat privado en Lovex2 chat. Usa este código secreto para entrar: %1$s</string>
+    <string name="share_chooser_title">Compartir código Lovex2</string>
+
+    <!-- Chat Room -->
+    <string name="chat_private_subtitle">Sala privada · %1$s</string>
+    <string name="chat_waiting_subtitle">Esperando pareja · %1$s</string>
+    <string name="chat_composer_placeholder">Mensaje privado…</string>
+    <string name="chat_replying_to">Respondiendo a %1$s</string>
+    <string name="chat_deleted_message">Mensaje eliminado</string>
+    <string name="chat_system_joined">Se unió a esta sala privada</string>
+    <string name="chat_empty_invite_title">Solo entre dos</string>
+    <string name="chat_empty_invite_desc">Comparte este código secreto con la única persona que puede entrar a este chat:</string>
+    <string name="chat_copy_code">Copiar</string>
+    <string name="chat_share_code">Compartir</string>
+    <string name="chat_action_reply">Responder</string>
+    <string name="chat_action_copy">Copiar texto</string>
+    <string name="chat_action_unsend">Eliminar</string>
+    <string name="chat_text_copied">Texto copiado</string>
+    <string name="chat_seen">Visto</string>
+    <string name="chat_sent">Enviado</string>
+    <string name="chat_today">Hoy</string>
+    <string name="chat_yesterday">Ayer</string>
+    <string name="chat_cd_back">Volver</string>
+    <string name="chat_cd_info">Información de la sala</string>
+    <string name="chat_cd_send">Enviar mensaje</string>
+    <string name="chat_cd_quick_emoji">Enviar reacción rápida</string>
+    <string name="chat_cd_cancel_reply">Cancelar respuesta</string>
+
+    <!-- Room Info Sheet -->
+    <string name="info_title">Ajustes de la sala</string>
+    <string name="info_room_name_label">Nombre de la sala</string>
+    <string name="info_save_name">Guardar</string>
+    <string name="info_theme_label">Tema del chat</string>
+    <string name="info_emoji_label">Emoji rápido</string>
+    <string name="info_invite_code_label">Código de acceso</string>
+    <string name="info_invite_closed">Sala completa (2 de 2 personas)</string>
+    <string name="info_invite_open">Esperando a la segunda persona</string>
+    <string name="info_delete_room">Eliminar sala privada</string>
+    <string name="info_delete_confirm_title">¿Eliminar esta sala?</string>
+    <string name="info_delete_confirm_body">Esta acción quitará la sala privada de la lista para ambos.</string>
+    <string name="info_delete_confirm_btn">Eliminar</string>
+
+    <!-- Invite Tab -->
+    <string name="invite_header">Solo entre dos</string>
+    <string name="invite_subtitle">Crea una sala privada con código único o entra en la de tu pareja.</string>
+    <string name="invite_card_create_title">Crear una sala para dos</string>
+    <string name="invite_card_create_desc">Generamos un código secreto de 6 caracteres que solo funciona una vez.</string>
+    <string name="invite_card_join_title">Entrar con un código</string>
+    <string name="invite_card_join_desc">Escribe el código que te compartieron para desbloquear el chat.</string>
+    <string name="invite_privacy_note">Nadie más puede buscar, ver ni enumerar tus salas privadas. Solo quienes tengan el acceso exacto pueden entrar.</string>
+
+    <!-- Profile Tab -->
+    <string name="profile_header">Tu perfil</string>
+    <string name="profile_name_label">Nombre visible</string>
+    <string name="profile_status_label">Estado o nota corta</string>
+    <string name="profile_status_placeholder">Disponible para ti</string>
+    <string name="profile_color_label">Color de avatar</string>
+    <string name="profile_save">Guardar cambios</string>
+    <string name="profile_saved">Perfil actualizado</string>
+    <string name="profile_pin_title">Bloqueo con PIN privado</string>
+    <string name="profile_pin_enabled">Activado · Protege la app al abrirla</string>
+    <string name="profile_pin_disabled">Desactivado · Toca para proteger con 4 dígitos</string>
+    <string name="profile_pin_set_title">Configurar PIN de 4 dígitos</string>
+    <string name="profile_pin_remove">Desactivar PIN</string>
+    <string name="profile_pin_save">Guardar PIN</string>
+    <string name="profile_pin_error">El PIN debe tener exactamente 4 dígitos.</string>
+    <string name="profile_sign_out">Cerrar sesión</string>
+    <string name="profile_app_version">Lovex2 chat · Solo entre dos</string>
+    <string name="created_by_credit">Creada por Ingeniero Yoe Barraza</string>
+
+    <!-- PIN & Biometric Lock Screen -->
+    <string name="pin_lock_title">Lovex2 protegido</string>
+    <string name="pin_lock_subtitle">Ingresa tu PIN de 4 dígitos para abrir tus chats privados.</string>
+    <string name="pin_lock_wrong">PIN incorrecto. Intenta de nuevo.</string>
+    <string name="pin_lock_delete">Borrar</string>
+    <string name="bio_lock_title">Lovex2 bloqueado</string>
+    <string name="bio_lock_subtitle">Confirma tu huella digital para entrar a tus chats privados.</string>
+    <string name="bio_lock_button">Desbloquear con huella</string>
+    <string name="bio_use_pin_button">Usar PIN</string>
+    <string name="bio_use_bio_button">Usar huella</string>
+    <string name="bio_prompt_title">Desbloquear Lovex2 chat</string>
+    <string name="bio_prompt_subtitle">Usa la huella de tu teléfono para proteger tus chats</string>
+    <string name="bio_prompt_cancel">Cancelar</string>
+    <string name="bio_enroll_prompt_title">Confirmar huella digital</string>
+    <string name="bio_enroll_prompt_subtitle">Verifica tu identidad para activar el bloqueo con huella</string>
+    <string name="bio_ask_title">¿Activar bloqueo con huella?</string>
+    <string name="bio_ask_body">Permite que Lovex2 chat use la huella de tu teléfono para abrir tus conversaciones privadas. Solo tú podrás desbloquearla.</string>
+    <string name="bio_ask_allow">Activar huella</string>
+    <string name="bio_ask_later">Ahora no</string>
+    <string name="bio_enabled_msg">Bloqueo con huella activado</string>
+    <string name="bio_disabled_msg">Bloqueo con huella desactivado</string>
+    <string name="bio_error_not_enrolled">No hay huellas registradas en este teléfono. Configúrala en Ajustes.</string>
+    <string name="bio_error_no_hardware">Este dispositivo no tiene lector de huella disponible.</string>
+    <string name="bio_error_unavailable">El lector de huella no está disponible ahora.</string>
+    <string name="bio_error_auth">No se pudo verificar la huella. Intenta de nuevo.</string>
+    <string name="bio_open_settings">Abrir ajustes</string>
+    <string name="profile_bio_title">Abrir con huella del teléfono</string>
+    <string name="profile_bio_enabled">Activado · Pide tu huella al abrir Lovex2</string>
+    <string name="profile_bio_disabled">Desactivado · Activa para proteger con tu huella</string>
+    <string name="profile_bio_not_enrolled">Registra una huella en tu teléfono para activarlo</string>
+    <string name="profile_bio_unavailable">Huella no disponible en este dispositivo</string>
+</resources>

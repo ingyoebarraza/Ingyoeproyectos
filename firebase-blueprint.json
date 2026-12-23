@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-minimal user profile for Lovex2 chat without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name (1..50 chars)." },
+        "statusNote": { "type": "string", "description": "Optional short mood or status note (0..100 chars)." },
+        "avatarColor": { "type": "string", "enum": ["coral", "peach", "plum", "orchid", "mint", "amber"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "avatarColor", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII record storing optional account email.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated Firebase Auth UID." },
+        "email": { "type": "string", "description": "Optional account email (0..120 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "Secret 6-character code pointing to an open 1-on-1 Lovex2 chat room.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "6-character uppercase alphanumeric invite code matching document ID." },
+        "roomId": { "type": "string", "description": "Target private chat room document ID." },
+        "creatorUid": { "type": "string", "description": "UID of the room creator." },
+        "creatorName": { "type": "string", "description": "Display name of creator." },
+        "creatorColor": { "type": "string", "enum": ["coral", "peach", "plum", "orchid", "mint", "amber"] },
+        "openForJoin": { "type": "boolean", "description": "True until a second member joins." },
+        "claimedByUid": { "type": "string", "description": "Optional UID of the partner who claimed the invite." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["code", "roomId", "creatorUid", "creatorName", "creatorColor", "openForJoin", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Private 1-on-1 Lovex2 chat room strictly capped at 2 members.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string", "description": "UID of creator (immutable)." },
+        "inviteCode": { "type": "string", "description": "6-character invite code (immutable)." },
+        "title": { "type": "string", "description": "Custom room title or nickname (0..60 chars)." },
+        "themeKey": { "type": "string", "enum": ["lovex2", "plum_night", "sunset", "lavender"] },
+        "quickEmoji": { "type": "string", "description": "Quick reaction button emoji (1..16 chars)." },
+        "memberUids": { "type": "array", "description": "1 or 2 member UIDs." },
+        "memberNames": { "type": "object", "description": "Map of uid -> display name." },
+        "memberColors": { "type": "object", "description": "Map of uid -> avatarColor key." },
+        "readAtByUid": { "type": "object", "description": "Optional map of uid -> last read Timestamp." },
+        "lastMessageText": { "type": "string", "description": "Preview text of last message (0..200 chars)." },
+        "lastMessageSenderUid": { "type": "string", "description": "UID of sender of last message." },
+        "lastMessageAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "openForJoin": { "type": "boolean", "description": "True when awaiting the second participant." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["creatorUid", "inviteCode", "title", "themeKey", "quickEmoji", "memberUids", "memberNames", "memberColors", "lastMessageText", "lastMessageSenderUid", "lastMessageAt", "openForJoin", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Private chat message with denormalized memberUids for rule evaluation.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Parent room ID (immutable)." },
+        "senderUid": { "type": "string", "description": "Author UID (immutable)." },
+        "senderName": { "type": "string", "description": "Author display name (1..50 chars)." },
+        "text": { "type": "string", "description": "Message body (0..2000 chars; empty only when deleted == true)." },
+        "messageType": { "type": "string", "enum": ["text", "heart", "system"] },
+        "replyToId": { "type": "string", "description": "Optional referenced message ID." },
+        "replyToText": { "type": "string", "description": "Optional preview text of replied message (0..200 chars)." },
+        "replyToSenderName": { "type": "string", "description": "Optional sender name of replied message (0..50 chars)." },
+        "reactions": { "type": "object", "description": "Optional map of uid -> emoji reaction (max 2 entries)." },
+        "deleted": { "type": "boolean", "description": "True when author unsent the message." },
+        "memberUids": { "type": "array", "description": "Denormalized parent room member UIDs (size 1..2)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["roomId", "senderUid", "senderName", "text", "messageType", "deleted", "memberUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile without PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII document storing account email."
+    },
+    "/inviteCodes/{code}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "Exact-lookup invite codes for joining private 2-person chat rooms."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Private 1-on-1 chat rooms restricted to at most 2 participants."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages inside a private Lovex2 chat room."
+    }
+  }
+}

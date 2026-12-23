@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lovex2_bg">#FF221526</color>
+    <color name="lovex2_surface">#FF2E1C35</color>
+    <color name="lovex2_card">#FF3A2142</color>
+    <color name="lovex2_coral">#FFFF627A</color>
+    <color name="lovex2_peach">#FFFFA88F</color>
+    <color name="lovex2_ivory">#FFFFF6F5</color>
+    <color name="lovex2_mauve">#FFC9B8C3</color>
+</resources>

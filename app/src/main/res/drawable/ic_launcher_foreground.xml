@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left half of heart: Coral-Pink (#FF627A) -->
+    <path
+        android:fillColor="#FF627A"
+        android:pathData="M54,42.5 C54,32.5 39,28.5 31.5,37 C24.5,45 27.5,57 38.5,66.5 L54,79 Z" />
+    <!-- Right half of heart: Warm Peach (#FFA88F) -->
+    <path
+        android:fillColor="#FFA88F"
+        android:pathData="M54,42.5 C54,32.5 69,28.5 76.5,37 C83.5,45 80.5,57 69.5,66.5 L54,79 Z" />
+    <!-- Center keyhole circle cutout: Deep Aubergine (#221526) -->
+    <path
+        android:fillColor="#221526"
+        android:pathData="M54,45.8 A5.4,5.4 0 1,0 54,56.6 A5.4,5.4 0 1,0 54,45.8 Z" />
+    <!-- Center keyhole trapezoid base cutout -->
+    <path
+        android:fillColor="#221526"
+        android:pathData="M51.3,54.2 L56.7,54.2 L58.6,65.2 L49.4,65.2 Z" />
+</vector>
