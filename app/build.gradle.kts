@@ -20,6 +20,24 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    val googleServicesJson =
+      providers.fileContents(layout.projectDirectory.file("google-services.json")).asText.orNull
+    val webClientId =
+      googleServicesJson
+        ?.let { content ->
+          val objectBlocks = Regex("""\{[^{}]*\}""").findAll(content)
+          objectBlocks
+            .firstOrNull { block ->
+              Regex(""""client_type"\s*:\s*3\b""").containsMatchIn(block.value)
+            }
+            ?.let { block ->
+              Regex(""""client_id"\s*:\s*"([^"]+)"""").find(block.value)?.groupValues?.get(1)
+            }
+        }
+        ?.takeIf { it.matches(Regex("^[A-Za-z0-9._-]+$")) }
+        .orEmpty()
+    buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
