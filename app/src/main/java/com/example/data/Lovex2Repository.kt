@@ -38,7 +38,8 @@ class Lovex2Repository(private val db: FirebaseFirestore) {
         )
     )
 
-    private val auth = Firebase.auth
+    private val auth
+        get() = Firebase.auth
     private val secureRandom = SecureRandom()
 
     private fun requireUserId(): String =

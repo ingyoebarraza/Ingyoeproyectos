@@ -44,6 +44,20 @@ jobs:
           fi
           ls -lh debug.keystore
 
+      - name: Verificar google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -s app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Restaurando app/google-services.json desde GitHub Secret..."
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          fi
+          if [ ! -s app/google-services.json ]; then
+            echo "::warning title=Falta google-services.json::app/google-services.json no está en el repo ni en Secrets (GOOGLE_SERVICES_JSON). El APK se abrirá con un aviso de configuración en lugar de iniciar sesión."
+          else
+            echo "app/google-services.json encontrado ($(wc -c < app/google-services.json) bytes)."
+          fi
+
       - name: Compilar APK Debug
         run: |
           if [ -f ./gradlew ]; then

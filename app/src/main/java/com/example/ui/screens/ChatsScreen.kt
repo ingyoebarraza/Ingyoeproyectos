@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -353,7 +353,10 @@ fun ChatsScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                         modifier = Modifier.fillMaxSize(),
                     ) {
-                        items(filtered, key = { it.id }) { room ->
+                        itemsIndexed(
+                            items = filtered,
+                            key = { index, room -> room.id.ifBlank { "room_$index" } },
+                        ) { _, room ->
                             ChatRoomListItem(
                                 room = room,
                                 currentUserId = currentUserId,

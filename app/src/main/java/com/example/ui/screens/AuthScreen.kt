@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.data.attemptAutoSignIn
+import com.example.data.createCredentialManagerSafely
 import com.example.data.onGoogleSignInClicked
 import com.example.ui.components.Lovex2LogoMark
 import com.example.ui.components.Lovex2Wordmark
@@ -74,7 +75,7 @@ fun AuthScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
+    val credentialManager = remember(context) { createCredentialManagerSafely(context) }
 
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }

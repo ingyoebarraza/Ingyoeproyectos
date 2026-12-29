@@ -13,7 +13,17 @@
     <string name="auth_error_generic">No se pudo iniciar sesión. Intenta de nuevo.</string>
     <string name="auth_error_no_activity">No se pudo abrir el inicio de sesión de Google.</string>
     <string name="auth_error_missing_client">Falta la configuración de Google Sign-In.</string>
+    <string name="auth_error_credentials_unavailable">Los servicios de inicio de sesión de Google no están disponibles en este teléfono.</string>
+    <string name="auth_error_firebase_unavailable">Firebase no está inicializado en esta compilación.</string>
     <string name="auth_signing_in">Conectando…</string>
+
+    <!-- Startup Configuration Recovery -->
+    <string name="config_error_title">Configuración incompleta</string>
+    <string name="config_error_firebase_body">Esta versión instalada se compiló sin la configuración de Firebase (app/google-services.json). Agrégala al compilar el APK para poder iniciar sesión y proteger tus chats privados.</string>
+    <string name="config_error_firestore_body">No se pudo inicializar la base de datos privada de Lovex2 chat en esta compilación. Verifica que firebase_applet_config.xml y google-services.json estén incluidos en el APK.</string>
+    <string name="config_error_retry">Reintentar</string>
+    <string name="config_error_close">Cerrar app</string>
+    <string name="config_error_sign_out">Cerrar sesión</string>
 
     <!-- Tabs -->
     <string name="tab_chats">Chats</string>

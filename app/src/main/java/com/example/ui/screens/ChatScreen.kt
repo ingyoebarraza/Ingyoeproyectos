@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -146,7 +147,8 @@ fun ChatScreen(
         if (messagesState is UiState.Success) {
             onSyncPreJoinMessages(messagesState.data)
             if (messagesState.data.isNotEmpty()) {
-                listState.animateScrollToItem(messagesState.data.lastIndex)
+                val headerOffset = if (waiting) 1 else 0
+                listState.animateScrollToItem((messagesState.data.lastIndex + headerOffset).coerceAtLeast(0))
             }
         }
     }
@@ -302,18 +304,19 @@ fun ChatScreen(
                                 }
                             }
 
-                            items(
+                            itemsIndexed(
                                 items = msgs,
-                                key = { it.id.ifBlank { "${it.senderUid}_${it.createdAt?.nanoseconds}" } },
-                            ) { msg ->
-                                val idx = msgs.indexOf(msg)
+                                key = { index, msg ->
+                                    msg.id.ifBlank { "pending_${index}_${msg.senderUid}_${msg.createdAt?.nanoseconds ?: 0}" }
+                                },
+                            ) { idx, msg ->
                                 val prev = msgs.getOrNull(idx - 1)
                                 val next = msgs.getOrNull(idx + 1)
 
                                 val showDateHeader = prev == null ||
                                     formatDateSeparatorKey(prev.createdAt) != formatDateSeparatorKey(msg.createdAt)
                                 val isMine = msg.senderUid == currentUserId
-                                val samePrev = !showDateHeader && prev != null &&
+                                val samePrev = !showDateHeader &&
                                     prev.senderUid == msg.senderUid && prev.messageType != "system"
                                 val sameNext = next != null &&
                                     next.senderUid == msg.senderUid &&

@@ -46,11 +46,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.credentials.CredentialManager
+import android.util.Log
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -62,7 +61,9 @@ import com.example.data.JoinRoomError
 import com.example.data.Lovex2Repository
 import com.example.data.PinLockManager
 import com.example.data.UiState
+import com.example.data.createCredentialManagerSafely
 import com.example.data.findActivity
+import com.example.data.safeFirebaseAuth
 import com.example.data.signOut
 import com.example.ui.Lovex2ViewModel
 import com.example.ui.MainTab
@@ -71,6 +72,7 @@ import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.BiometricPermissionDialog
 import com.example.ui.screens.ChatScreen
 import com.example.ui.screens.ChatsScreen
+import com.example.ui.screens.ConfigErrorScreen
 import com.example.ui.screens.CreateRoomDialog
 import com.example.ui.screens.InviteScreen
 import com.example.ui.screens.JoinRoomDialog
@@ -83,9 +85,7 @@ import com.example.ui.theme.Lovex2Mauve
 import com.example.ui.theme.Lovex2Peach
 import com.example.ui.theme.Lovex2Surface
 import com.example.ui.theme.Lovex2Theme
-import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : FragmentActivity() {
@@ -109,13 +109,27 @@ private fun Lovex2AppRoot() {
     val activity = remember(context) { context.findActivity() as? FragmentActivity }
     val lockManager = remember(context) { PinLockManager(context) }
 
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
-    DisposableEffect(Unit) {
+    var initAttempt by remember { mutableStateOf(0) }
+    val firebaseAuth = remember(context, initAttempt) { safeFirebaseAuth(context) }
+
+    if (firebaseAuth == null) {
+        ConfigErrorScreen(
+            bodyText = stringResource(R.string.config_error_firebase_body),
+            primaryButtonLabel = stringResource(R.string.config_error_retry),
+            onPrimaryClick = { initAttempt += 1 },
+            secondaryButtonLabel = stringResource(R.string.config_error_close),
+            onSecondaryClick = { activity?.finish() },
+        )
+        return
+    }
+
+    var currentUser by remember(firebaseAuth) { mutableStateOf(firebaseAuth.currentUser) }
+    DisposableEffect(firebaseAuth) {
         val listener = FirebaseAuth.AuthStateListener { auth ->
             currentUser = auth.currentUser
         }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+        firebaseAuth.addAuthStateListener(listener)
+        onDispose { firebaseAuth.removeAuthStateListener(listener) }
     }
 
     var isUnlocked by remember { mutableStateOf(!lockManager.isAnyLockEnabled()) }
@@ -153,12 +167,8 @@ private fun Lovex2AppRoot() {
         user == null -> {
             AuthScreen(
                 onAuthSuccess = {
-                    currentUser = Firebase.auth.currentUser
-                    if (lockManager.isAnyLockEnabled()) {
-                        isUnlocked = false
-                    } else {
-                        isUnlocked = true
-                    }
+                    currentUser = firebaseAuth.currentUser
+                    isUnlocked = !lockManager.isAnyLockEnabled()
                 },
             )
         }
@@ -194,23 +204,47 @@ private fun Lovex2AuthenticatedShell(
     onSuppressNextLock: () -> Unit,
     onSignedOut: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val credentialManager = remember(context) { createCredentialManagerSafely(context) }
+
+    var dbAttempt by remember { mutableStateOf(0) }
+    val firestoreDb = remember(context, dbAttempt) {
+        try {
+            val dbId = context.getString(R.string.firestore_database_id).trim()
+            if (dbId.isEmpty()) null else FirebaseFirestore.getInstance(dbId)
+        } catch (e: Exception) {
+            Log.e("MainActivity", "Firestore init failed: ${e.message}", e)
+            null
+        }
+    }
+
+    if (firestoreDb == null) {
+        ConfigErrorScreen(
+            bodyText = stringResource(R.string.config_error_firestore_body),
+            primaryButtonLabel = stringResource(R.string.config_error_retry),
+            onPrimaryClick = { dbAttempt += 1 },
+            secondaryButtonLabel = stringResource(R.string.config_error_sign_out),
+            onSecondaryClick = {
+                signOut(
+                    credentialManager = credentialManager,
+                    scope = scope,
+                    onSignOutComplete = onSignedOut,
+                )
+            },
+        )
+        return
+    }
+
     val viewModel: Lovex2ViewModel = viewModel(
         key = currentUserId,
         factory = viewModelFactory {
             initializer {
-                val app = checkNotNull(this[APPLICATION_KEY]) {
-                    "APPLICATION_KEY missing from CreationExtras"
-                }
-                val dbId = app.getString(R.string.firestore_database_id)
-                val db = FirebaseFirestore.getInstance(dbId)
-                Lovex2ViewModel(Lovex2Repository(db), currentUserId)
+                Lovex2ViewModel(Lovex2Repository(firestoreDb), currentUserId)
             }
         },
     )
 
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
